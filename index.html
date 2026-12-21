@@ -607,6 +607,34 @@ body{background:#000 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px
 #app .nav:not(.mini) button.on::before{opacity:1;transform:none}
 #app .nav:not(.mini) button.on .nl{max-width:72px;opacity:1;margin-left:7px;transition-delay:.08s}
 #app .nav.mini button.on{color:rgba(255,255,255,.66)!important}
+/* fechar: o nome some num fade rápido e só depois a bolinha encolhe */
+#app .nav button,#app .nav.mini button{transition:flex-grow .45s cubic-bezier(.3,.8,.2,1) .14s,color .3s .1s!important}
+#app .nav button::before{transition:transform .45s cubic-bezier(.3,.8,.2,1) .14s,opacity .3s .16s}
+#app .nav button .nl{transition:opacity .13s linear,max-width .45s cubic-bezier(.3,.8,.2,1) .14s,margin .45s cubic-bezier(.3,.8,.2,1) .14s}
+/* abrir: a bolinha cresce e o nome entra depois */
+#app .nav:not(.mini) button{transition:flex-grow .5s cubic-bezier(.3,.8,.2,1),color .3s!important}
+#app .nav:not(.mini) button::before{transition:transform .5s cubic-bezier(.3,.8,.2,1),opacity .3s}
+#app .nav:not(.mini) button .nl{transition:opacity .25s .2s,max-width .5s cubic-bezier(.3,.8,.2,1),margin .5s cubic-bezier(.3,.8,.2,1)}
+/* fechada: a bolinha vira um círculo branco encaixado no ícone da página atual */
+#app .nav button::before{inset:0;transform:none;opacity:0;transition:left .45s cubic-bezier(.3,.8,.2,1) .14s,right .45s cubic-bezier(.3,.8,.2,1) .14s,opacity .25s}
+#app .nav button.on::before{opacity:1;left:calc(50% - 22px);right:calc(50% - 22px)}
+#app .nav:not(.mini) button.on::before{left:0;right:0;transform:none;transition:left .5s cubic-bezier(.3,.8,.2,1),right .5s cubic-bezier(.3,.8,.2,1),opacity .25s}
+#app .nav.mini button.on{color:#0a0a0c!important}
+/* bolinha arrastável */
+#app .nav{touch-action:none;-webkit-user-select:none;user-select:none}
+.nav-dot{position:absolute;left:0;top:5px;width:44px;height:44px;border-radius:999px;background:#fff;opacity:0;pointer-events:none;z-index:0;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#app .nav button{z-index:1}
+#app .nav.drag button::before{opacity:0!important}
+#app .nav.drag button{color:rgba(255,255,255,.66)!important}
+#app .nav.drag button.on{color:#0a0a0c!important}
+#app .nav.drag button{transition:color .08s!important}
+/* barra controlada por script (bolinha líquida) */
+#app .nav.fx{position:absolute!important;touch-action:none}
+#app .nav.fx button{position:absolute!important;top:5px!important;height:44px!important;flex:none!important;transition:none!important;padding:0!important;background:none!important;overflow:hidden;z-index:1;display:flex!important;align-items:center;justify-content:center}
+#app .nav.fx button::before{display:none!important}
+#app .nav.fx button .nl{display:block;max-width:0;opacity:0;margin-left:0;overflow:hidden;transition:none!important;color:inherit}
+#app .nav.fx button,#app .nav.fx.mini button,#app .nav.fx button.on,#app .nav.fx.mini button.on{color:inherit}
+#app .nav.fx .nav-dot{position:absolute;left:0;top:5px;height:44px;width:44px;border-radius:999px;background:#fff;opacity:0;pointer-events:none;z-index:0;transition:none;box-shadow:0 4px 14px rgba(0,0,0,.3);will-change:transform,width}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg><span class="nl">Início</span></button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg><span class="nl">Dieta</span></button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg><span class="nl">Treino</span></button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg><span class="nl">Corpo</span></button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg><span class="nl">Jornada</span></button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -1070,7 +1098,7 @@ function glide(el,to,ms){
 const nav=document.querySelector('.nav');
 let mini=false,lastT=0;
 function setMini(m){const n=performance.now();if(m===mini||n-lastT<350)return;mini=m;lastT=n;if(nav)nav.classList.toggle('mini',m)}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nav button')){mini=false;lastT=performance.now();nav.classList.remove('mini')}});
+document.addEventListener('click',e=>{if(nav.classList.contains('drag'))return;if(e.target.closest&&e.target.closest('.nav button')){mini=false;lastT=performance.now();nav.classList.remove('mini')}});
 function arm(el){
   let last=0,acc=0;
   el.addEventListener('scroll',()=>{
@@ -1105,6 +1133,81 @@ function arm(el){
   el.addEventListener('scroll',()=>{if(touching)return;clearTimeout(tm);tm=setTimeout(settle,160)},{passive:true});
 }
 document.querySelectorAll('.screen').forEach(arm);
+
+})();
+
+(function(){
+const nav=document.querySelector('.nav');if(!nav)return;
+nav.classList.add('fx');
+const dot=document.createElement('i');dot.className='nav-dot';nav.prepend(dot);
+const hap=document.createElement('label');hap.setAttribute('aria-hidden','true');
+hap.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden';
+hap.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hap);
+const tick=()=>{try{hap.click()}catch(e){}try{navigator.vibrate&&navigator.vibrate(7)}catch(e){}};
+const PAD=5,DOT=44,GAIN=1.4,LABW=64;
+let e=1,lab=1,pos=0,dcx=null,dragging=false,pid=null,sx=0,fing=0,lastIdx=-1,lastTickX=0,swallow=false,raf=0,tPrev=0;
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const btns=()=>[...nav.querySelectorAll('button')];
+const approach=(x,t,rate,dt)=>x+(t-x)*(1-Math.exp(-rate*dt));
+function frame(t){
+  raf=0;const dt=Math.min(.05,(t-tPrev)/1000||.016);tPrev=t;
+  const B=btns(),n=B.length;if(!n)return;
+  let act=B.findIndex(b=>b.classList.contains('on'));if(act<0)act=0;
+  const miniT=nav.classList.contains('mini');
+  const eT=dragging?0:(miniT?0:1);
+  const w=nav.clientWidth,inner=w-PAD*2,seg=inner/n;
+  const posT=dragging?fing:act;
+  pos=dragging?lerp(pos,posT,1-Math.exp(-38*dt)):approach(pos,posT,15,dt);
+  /* fechar: nome some primeiro; abrir: bolinha cresce e o nome entra depois */
+  const labT=(eT===1&&e>.62)?1:0;
+  lab=approach(lab,labT,labT?11:34,dt);
+  if(eT<e){ if(lab<.3||dragging)e=approach(e,eT,dragging?22:10,dt) }else e=approach(e,eT,10,dt);
+  const u=inner/(n+GAIN*e);
+  const W=[],L=[];let x=PAD;
+  for(let i=0;i<n;i++){const wi=Math.max(0,1-Math.abs(i-pos));const wd=u*(1+GAIN*e*wi);W.push(wd);L.push(x);x+=wd}
+  const i0=cl(Math.floor(pos),0,n-1),i1=Math.min(n-1,i0+1),f=cl(pos-i0,0,1);
+  const wAct=lerp(W[i0],W[i1],f),cAct=lerp(L[i0]+W[i0]/2,L[i1]+W[i1]/2,f);
+  const dW=DOT+Math.max(0,wAct-DOT)*cl(e,0,1);
+  const cx=dragging&&dcx!=null?dcx:cAct;
+  dot.style.width=dW+'px';dot.style.transform='translate3d('+(cx-dW/2)+'px,0,0)';dot.style.opacity='1';
+  for(let i=0;i<n;i++){
+    const b=B[i],wi=Math.max(0,1-Math.abs(i-pos)),k=cl(1-Math.abs(i-pos)*1.5,0,1);
+    b.style.setProperty('left',L[i]+'px','important');b.style.setProperty('width',W[i]+'px','important');
+    const c=Math.round(lerp(255,10,k));b.style.setProperty('color','rgba('+c+','+c+','+Math.round(lerp(255,12,k))+','+lerp(.66,1,k)+')','important');
+    const nl=b.querySelector('.nl');if(nl){const lw=lab*wi;nl.style.setProperty('max-width',(lw*LABW)+'px','important');nl.style.setProperty('opacity',lw,'important');nl.style.setProperty('margin-left',(lw*7)+'px','important')}
+  }
+  const settled=!dragging&&Math.abs(pos-posT)<.002&&Math.abs(e-eT)<.002&&Math.abs(lab-labT)<.004;
+  if(!settled)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+new MutationObserver(wake).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
+addEventListener('resize',wake);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(wake);
+{const B=btns();const a=B.findIndex(b=>b.classList.contains('on'));pos=a<0?0:a}
+wake();
+/* arrastar */
+nav.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse'&&ev.button!==0)return;pid=ev.pointerId;sx=ev.clientX;dragging=false});
+nav.addEventListener('pointermove',ev=>{
+  if(pid!==ev.pointerId)return;
+  const r=nav.getBoundingClientRect(),n=btns().length,inner=r.width-PAD*2,seg=inner/n;
+  if(!dragging){
+    if(Math.abs(ev.clientX-sx)<6)return;
+    dragging=true;try{nav.setPointerCapture(pid)}catch(_){}
+    lastIdx=Math.round(pos);lastTickX=ev.clientX;
+  }
+  const cx=cl(ev.clientX-r.left,PAD+DOT/2,r.width-PAD-DOT/2);
+  dcx=cx;fing=cl((cx-PAD)/seg-.5,0,n-1);
+  const idx=Math.round(fing);
+  if(idx!==lastIdx){lastIdx=idx;btns()[idx].click();tick();lastTickX=ev.clientX}
+  else if(Math.abs(ev.clientX-lastTickX)>18){lastTickX=ev.clientX;tick()}
+  wake();
+});
+function end(ev){
+  if(pid!==ev.pointerId)return;pid=null;
+  if(!dragging)return;dragging=false;dcx=null;swallow=true;setTimeout(()=>swallow=false,350);wake();
+}
+nav.addEventListener('pointerup',end);nav.addEventListener('pointercancel',end);
+nav.addEventListener('click',ev=>{if(swallow){ev.stopPropagation();ev.preventDefault()}},true);
 })();
 
 </script>
