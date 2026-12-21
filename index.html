@@ -529,6 +529,8 @@ body{background:#000 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px
 .screen>*{scroll-snap-align:start}
 .screen>.hdr{scroll-snap-align:none}
 .nav{bottom:calc(8px + env(safe-area-inset-bottom,0px)*.3)!important}
+.screen{scroll-snap-type:none!important;scroll-behavior:auto}
+.screen>*{scroll-snap-align:none!important}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg>Início</button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>Dieta</button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg>Treino</button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>Corpo</button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg>Jornada</button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -953,6 +955,42 @@ function bindPointer(){
   try{await initStore()}catch(e){console.warn('store',e)}
   bindPointer();render0();
 })();
+})();
+
+(function(){
+/* rolagem magnética: nunca fica parada no meio; desce com glide */
+const ease=t=>1-Math.pow(1-t,3);
+function glide(el,to,ms){
+  const from=el.scrollTop,d=to-from;if(Math.abs(d)<2)return;
+  const t0=performance.now();el._g=1;
+  (function f(n){
+    if(!el._g)return;
+    const p=Math.min(1,(n-t0)/ms);el.scrollTop=from+d*ease(p);
+    if(p<1)requestAnimationFrame(f);else el._g=0;
+  })(t0);
+}
+function arm(el){
+  let touching=false,tm=null,startTop=0;
+  el.addEventListener('touchstart',()=>{touching=true;el._g=0;startTop=el.scrollTop;clearTimeout(tm)},{passive:true});
+  const settle=()=>{
+    if(touching)return;
+    const max=el.scrollHeight-el.clientHeight,st=el.scrollTop;
+    if(max<30||el._g)return;
+    const down=st>startTop;
+    if(max<=520){ /* página curta: topo ou fim */
+      const to=(down?st>max*.18:st>max*.72)?max:0;
+      glide(el,to,380);
+    }else{ /* página longa: só cola no topo/fim perto das bordas; início desce gostoso */
+      if(st<90&&down&&st>14)glide(el,Math.min(max,300),420);
+      else if(st<=14)glide(el,0,260);
+      else if(max-st<70)glide(el,max,260);
+    }
+  };
+  el.addEventListener('touchend',()=>{touching=false;clearTimeout(tm);tm=setTimeout(settle,140)},{passive:true});
+  el.addEventListener('touchcancel',()=>{touching=false},{passive:true});
+  el.addEventListener('scroll',()=>{if(touching)return;clearTimeout(tm);tm=setTimeout(settle,160)},{passive:true});
+}
+document.querySelectorAll('.screen').forEach(arm);
 })();
 
 </script>
