@@ -596,9 +596,20 @@ body{background:#000 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px
 .seg span,.seg small,.seg b{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 .row.mt .sub .cd{vertical-align:-2px;margin-right:4px}
 .seg small{font-size:10.5px!important;letter-spacing:-.01em}.seg:first-child small{padding-right:4px}
+/* ===== barra final: tamanho fixo; a bolinha branca abre e fecha ===== */
+#app .nav,#app .nav.mini{left:0!important;right:0!important;margin:0 auto!important;width:min(300px,calc(100% - 40px))!important;height:54px!important;padding:5px!important;gap:0!important;display:flex!important;border-radius:999px!important;background:rgba(22,22,28,.66)!important;transition:none!important}
+#app .nav button,#app .nav.mini button{position:relative;flex:1 1 0!important;min-width:0!important;width:auto!important;height:44px!important;padding:0!important;gap:0!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;font-size:12.5px!important;font-weight:500;border-radius:999px!important;background:none!important;color:rgba(255,255,255,.66)!important;white-space:nowrap;overflow:hidden;transition:flex-grow .5s cubic-bezier(.3,.8,.2,1),color .35s!important}
+#app .nav button::before{content:"";position:absolute;inset:0;border-radius:999px;background:#fff;opacity:0;transform:scale(.4);transition:transform .5s cubic-bezier(.3,.8,.2,1),opacity .35s;z-index:0}
+#app .nav button>*{position:relative;z-index:1}
+#app .nav button svg{width:20px!important;height:20px!important;flex:none}
+#app .nav button .nl{display:block;max-width:0;opacity:0;margin-left:0;overflow:hidden;transition:max-width .5s cubic-bezier(.3,.8,.2,1),opacity .3s,margin .5s cubic-bezier(.3,.8,.2,1)}
+#app .nav:not(.mini) button.on{flex-grow:2.4!important;color:#0a0a0c!important}
+#app .nav:not(.mini) button.on::before{opacity:1;transform:none}
+#app .nav:not(.mini) button.on .nl{max-width:72px;opacity:1;margin-left:7px;transition-delay:.08s}
+#app .nav.mini button.on{color:rgba(255,255,255,.66)!important}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
-<div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg>Início</button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>Dieta</button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg>Treino</button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>Corpo</button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg>Jornada</button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
+<div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg><span class="nl">Início</span></button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg><span class="nl">Dieta</span></button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg><span class="nl">Treino</span></button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg><span class="nl">Corpo</span></button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg><span class="nl">Jornada</span></button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
 (()=>{
 'use strict';
 /* ---------- dados do plano ---------- */
@@ -1049,7 +1060,7 @@ function bindPointer(){
 const ease=t=>1-Math.pow(1-t,3);
 function glide(el,to,ms){
   const from=el.scrollTop,d=to-from;if(Math.abs(d)<2)return;
-  const t0=performance.now();el._g=1;
+  const t0=performance.now();el._g=1;if(d>40)setMini(true);else if(d<-40)setMini(false);
   (function f(n){
     if(!el._g)return;
     const p=Math.min(1,(n-t0)/ms);el.scrollTop=from+d*ease(p);
@@ -1057,16 +1068,21 @@ function glide(el,to,ms){
   })(t0);
 }
 const nav=document.querySelector('.nav');
-function setMini(m){if(nav)nav.classList.toggle('mini',m)}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nav button'))setMini(false)});
+let mini=false,lastT=0;
+function setMini(m){const n=performance.now();if(m===mini||n-lastT<350)return;mini=m;lastT=n;if(nav)nav.classList.toggle('mini',m)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nav button')){mini=false;lastT=performance.now();nav.classList.remove('mini')}});
 function arm(el){
-  let last=0;
+  let last=0,acc=0;
   el.addEventListener('scroll',()=>{
-    const st=el.scrollTop,max=el.scrollHeight-el.clientHeight,d=st-last;
-    if(Math.abs(d)>5){
-      if(st<24||(d<0&&st<max-2))setMini(false);else if(d>0)setMini(true);
-      last=st;
-    }
+    const st=el.scrollTop,max=el.scrollHeight-el.clientHeight;
+    if(st<0||st>max){last=Math.min(Math.max(st,0),max);return}
+    const d=st-last;last=st;
+    if(el._g){return}
+    if(st<30){acc=0;setMini(false);return}
+    if(d===0)return;
+    if((d>0)!==(acc>0))acc=0;
+    acc+=d;
+    if(acc>28)setMini(true);else if(acc<-28)setMini(false);
   },{passive:true});
   let touching=false,tm=null,startTop=0;
   el.addEventListener('touchstart',()=>{touching=true;el._g=0;startTop=el.scrollTop;clearTimeout(tm)},{passive:true});
