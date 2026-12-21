@@ -985,7 +985,7 @@ function arm(el){
   el.addEventListener('scroll',()=>{
     const st=el.scrollTop,max=el.scrollHeight-el.clientHeight,d=st-last;
     if(Math.abs(d)>5){
-      if(st<24||max-st<10||d<0)setMini(false);else if(d>0)setMini(true);
+      if(st<24||(d<0&&st<max-2))setMini(false);else if(d>0)setMini(true);
       last=st;
     }
   },{passive:true});
