@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jornada 30"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><script>(function(){function f(){try{var d=document.documentElement,H=Math.max(screen.height,screen.width);if(navigator.standalone&&d.clientHeight<H-4&&d.clientHeight>0&&d.clientWidth<d.clientHeight){d.style.setProperty("--H",H+"px");d.classList.add("fullh")}}catch(e){}}f();addEventListener("resize",f);addEventListener("orientationchange",f)})()</script></head><body><title>Jornada 30</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jornada 30"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><script>(function(){function f(){try{var d=document.documentElement;if(navigator.standalone&&window.innerHeight<Math.max(screen.height,screen.width)-20){d.classList.add("dead")}else{d.classList.remove("dead")}}catch(e){}}f();addEventListener("resize",f)})()</script></head><body><title>Jornada 30</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap">
@@ -531,6 +531,14 @@ body{background:#000 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px
 .nav{bottom:calc(8px + env(safe-area-inset-bottom,0px)*.3)!important}
 .screen{scroll-snap-type:none!important;scroll-behavior:auto}
 .screen>*{scroll-snap-align:none!important}
+/* barra estilo Instagram: 20px de margem, 54px de altura, compacta ao rolar */
+.nav{left:20px!important;right:20px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px)*.45)!important;padding:4px!important;border-radius:32px!important;transition:left .38s cubic-bezier(.3,.8,.2,1),right .38s cubic-bezier(.3,.8,.2,1),bottom .38s cubic-bezier(.3,.8,.2,1),padding .3s,transform .38s}
+.nav button{transition:background .3s,color .3s,font-size .25s,padding .3s;border-radius:28px!important}
+.nav.mini{left:78px!important;right:78px!important;padding:3px!important}
+.nav.mini button{font-size:0!important;padding:9px 0!important;gap:0!important}
+.nav.mini button svg{width:20px;height:20px}
+.nav.mini button:not(.on) svg{opacity:.8}
+.screen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)*.3)!important}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg>Início</button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>Dieta</button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg>Treino</button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>Corpo</button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg>Jornada</button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -969,7 +977,18 @@ function glide(el,to,ms){
     if(p<1)requestAnimationFrame(f);else el._g=0;
   })(t0);
 }
+const nav=document.querySelector('.nav');
+function setMini(m){if(nav)nav.classList.toggle('mini',m)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nav button'))setMini(false)});
 function arm(el){
+  let last=0;
+  el.addEventListener('scroll',()=>{
+    const st=el.scrollTop,max=el.scrollHeight-el.clientHeight,d=st-last;
+    if(Math.abs(d)>5){
+      if(st<24||max-st<10||d<0)setMini(false);else if(d>0)setMini(true);
+      last=st;
+    }
+  },{passive:true});
   let touching=false,tm=null,startTop=0;
   el.addEventListener('touchstart',()=>{touching=true;el._g=0;startTop=el.scrollTop;clearTimeout(tm)},{passive:true});
   const settle=()=>{
@@ -994,4 +1013,4 @@ document.querySelectorAll('.screen').forEach(arm);
 })();
 
 </script>
-<style>html,body{background:#000}html.fullh,html.fullh body{height:var(--H)!important;bottom:auto!important}.screen{padding-top:calc(34px + env(safe-area-inset-top,0px))!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) calc(env(safe-area-inset-top,0px) + 14px),#000 calc(env(safe-area-inset-top,0px) + 50px),#000 calc(100% - 135px),rgba(0,0,0,.62) calc(100% - 78px),rgba(0,0,0,.22) calc(100% - 34px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) calc(env(safe-area-inset-top,0px) + 14px),#000 calc(env(safe-area-inset-top,0px) + 50px),#000 calc(100% - 135px),rgba(0,0,0,.62) calc(100% - 78px),rgba(0,0,0,.22) calc(100% - 34px),transparent 100%)!important}</style></body></html>
+<style>html,body{background:#000}html.dead .nav{bottom:12px!important}html.dead .screen{padding-bottom:96px!important}.screen{padding-top:calc(34px + env(safe-area-inset-top,0px))!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) calc(env(safe-area-inset-top,0px) + 14px),#000 calc(env(safe-area-inset-top,0px) + 50px),#000 calc(100% - 135px),rgba(0,0,0,.62) calc(100% - 78px),rgba(0,0,0,.22) calc(100% - 34px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) calc(env(safe-area-inset-top,0px) + 14px),#000 calc(env(safe-area-inset-top,0px) + 50px),#000 calc(100% - 135px),rgba(0,0,0,.62) calc(100% - 78px),rgba(0,0,0,.22) calc(100% - 34px),transparent 100%)!important}</style></body></html>
