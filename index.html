@@ -539,6 +539,26 @@ body{background:#000 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px
 .nav.mini button svg{width:20px;height:20px}
 .nav.mini button:not(.on) svg{opacity:.8}
 .screen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)*.3)!important}
+/* Seu dia */
+.card.dia{background:linear-gradient(160deg,#14161a 0%,#0c0c10 60%)!important;padding:20px 18px 12px!important}
+.dia .dnow{margin:14px 0 10px;padding:16px 16px 14px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,rgba(230,242,107,.16),rgba(230,242,107,0) 60%),#101114}
+.dia .dnt{display:block;font-family:Outfit,sans-serif;font-size:24px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+.dia .dnow small{color:var(--mute);font-size:13px}
+.dia .drow2{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dia .dgo{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 18px;border-radius:999px;background:var(--lime);color:#0a0a0c;font:600 14px Outfit,sans-serif;border:0}
+.dia .dgh{height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink);font:500 14px Outfit,sans-serif;border:0}
+.dia .dlist{display:flex;flex-direction:column}
+.dia .drw{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:11px 6px;border-radius:16px;font-family:Outfit,sans-serif}
+.dia .drw.now{background:rgba(255,255,255,.05)}
+.dia .dck{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#0a0a0c;box-sizing:border-box}
+.dia .drw.ok .dck,.dia .dck.ok2{background:var(--lime);border-color:var(--lime)}
+.dia .drw.now .dck{border-color:var(--lime)}
+.dia .dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dia .dtx b{font-weight:500;font-size:15px}
+.dia .dtx small{color:var(--mute);font-size:12px}
+.dia .drw.ok .dtx b{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.dia .drw.sk,.dia .drw.lt{opacity:.6}
+.dia .wat .rb{flex:none}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg>Início</button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>Dieta</button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg>Treino</button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>Corpo</button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg>Jornada</button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -713,6 +733,23 @@ function dotRing(p,size,inner,n=56){p=clamp(p,0,1);const r=size/2-5,cx=size/2;le
 function tickRuler(p,n=26){p=clamp(p,0,1);const m=Math.round(p*(n-1));let h='';for(let i=0;i<n;i++){h+=i===m?'<i class="tm"></i>':`<i class="${i%5===0?'big':''} ${i<m?'f':''}"></i>`}return`<div class="tk" aria-hidden="true">${h}</div>`}
 
 /* ---------- Início ---------- */
+
+function diaCard(k,d,dc,pl){
+  const now=new Date(),nowH=now.getHours()+now.getMinutes()/60;
+  const steps=MEALS.map(m=>({id:m.id,t:m.t,n:m.n,kind:'meal',done:dc.st[m.id]==='d',skip:dc.st[m.id]==='s',late:dc.st[m.id]==='m',sub:hh(m.t)+' · '+m.k+' kcal · '+m.p+' g prot.'}));
+  if(pl)steps.push({id:'tr',t:18.5,n:'Treino '+pl[0]+' · '+pl[1],kind:'train',done:!!d.t,sub:'Quando for à academia'});
+  const mon=parse(k).getDay()===1;
+  if(mon&&!S.meas.some(m=>diffD(m.date,k)>=0&&diffD(m.date,k)<6))steps.push({id:'pe',t:6.9,n:'Registrar peso e medidas',kind:'meas',done:false,sub:'Check-in da semana'});
+  steps.sort((a,b)=>a.t-b.t);
+  const ok=x=>!(x.id==='pe'&&nowH>=12);const cur=steps.find(x=>!x.done&&!x.skip&&!x.late&&ok(x))||steps.find(x=>!x.done&&!x.skip);
+  const tot=steps.length,dn=steps.filter(x=>x.done||x.skip).length;
+  const sal=nowH<12?'Bom dia':nowH<18?'Boa tarde':'Boa noite';
+  const act=x=>x.kind==='meal'?`data-act="mark" data-id="${x.id}" data-v="${x.done?0:1}"`:x.kind==='train'?'data-act="train"':'data-act="tab" data-v="cor"';
+  const head=cur?`<div class="dnow"><span class="lab">${sal}. Agora</span><b class="dnt">${esc(cur.n)}</b><small>${esc(cur.sub)}</small><div class="drow2">${cur.kind==='meal'?`<button class="dgo" ${act(cur)}>${ic('ok',16)} Marcar como feito</button><button class="dgh" data-act="tab" data-v="die">Ver refeição</button>`:cur.kind==='train'?`<button class="dgo" ${act(cur)}>${ic('ok',16)} Marcar treino feito</button>`:`<button class="dgo" ${act(cur)}>Abrir Corpo</button>`}</div></div>`:`<div class="dnow"><span class="lab">${sal}</span><b class="dnt">Dia completo</b><small>Tudo registrado. É só descansar e beber água.</small></div>`;
+  const rows=steps.map(x=>{const on=cur&&cur.id===x.id;return`<button class="drw ${x.done?'ok':''} ${on?'now':''} ${x.skip?'sk':''} ${x.late&&!x.done?'lt':''}" ${act(x)}><i class="dck">${x.done?ic('ok',13):''}</i><span class="dtx"><b>${esc(x.n)}</b><small>${x.skip?'Pulado':x.late&&!x.done?'Passou · toque se já comeu':esc(x.sub)}</small></span></button>`}).join('');
+  const w=d.w||0;
+  return`<section class="card dia"><div class="row sp"><span class="lab">Seu dia</span><span class="tg num">${dn}/${tot}</span></div>${head}<div class="dlist">${rows}<div class="drw wat"><i class="dck ${w>=WATER?'ok2':''}">${w>=WATER?ic('ok',13):''}</i><span class="dtx"><b>Água</b><small class="num">${fmt(w/1000,2)} de ${fmt(WATER/1000,1)} L · vá bebendo ao longo do dia</small></span><button class="rb go" data-act="water" data-v="250" aria-label="Mais 250 ml">${ic('plus',16)}</button></div></div></section>`;
+}
 function rIni(){
   const k=today(),d=dayOf(k),dc=dietCalc(k),pl=planOf(k),days=Math.max(0,diffD(k,GOAL)),weeks=Math.floor(days/7);
   const done=Object.values(S.days).filter(x=>x.t).length,left_t=sessionsLeft(),tot=diffD(APP_START,GOAL),prog=clamp(diffD(APP_START,k)/tot,0,1);
@@ -727,6 +764,7 @@ function rIni(){
     <div class="hm"><span class="lab">Treinos feitos</span><b class="num">${done}</b>${dotLine(Math.min(1,done/Math.max(1,done+left_t)),20,false)}</div>
     <div class="hm"><span class="lab">Do caminho</span><b class="num">${Math.round(prog*100)}<small>%</small></b>${dotLine(prog,20)}</div>
    </div></section>
+  ${diaCard(k,d,dc,pl)}
   <section class="card water"><div class="wtop"><div><span class="lab">Água hoje</span><div class="wnum"><b class="dot num cnt" data-k="ini-w" data-n="${w}">${fmt(w/1000,2)}</b><span>litros</span></div></div>
    <div class="row" style="gap:8px"><button class="rb big" data-act="water" data-v="-250" aria-label="Menos 250 ml">${ic('minus',18)}</button><button class="rb big go" data-act="water" data-v="250" aria-label="Mais 250 ml">${ic('plus',18)}</button></div></div>
    <div class="wbot"><span class="lab">Meta ${fmt(WATER/1000,1)} L</span><span class="lab num">${Math.round(clamp(w/WATER,0,1)*100)}%</span></div>${dotLine(w/WATER,36)}</section>
