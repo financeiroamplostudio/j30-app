@@ -906,6 +906,38 @@ button.card.q.c-blue small{margin-top:2px;line-height:1.2}
 .lvchip .lvt b{font-size:13px;font-weight:600;color:var(--ink)}
 .lvchip .lvt small{font-size:11px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.htx .hsl{animation:none}}
+
+/* ---------- Mercado ---------- */
+.mkbtn{flex:none;margin-left:auto;margin-right:8px;width:46px;height:46px;border-radius:50%}
+.mkbtn svg{display:block}
+.mkh{display:grid;gap:12px}
+.mkseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#13131a;border:1px solid rgba(255,255,255,.07)}
+.mkseg button{height:40px;border-radius:999px;font:600 14px/1 Outfit,system-ui,sans-serif;color:#9a9aa8;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .25s,color .25s}
+.mkseg button.on{background:#e6f26b;color:#0b0b10}
+.mkseg small{font-size:12px;opacity:.7}
+.mksum{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#c9c9d4}
+.mkwk{display:flex;gap:4px;padding:3px;border-radius:999px;background:#13131a}
+.mkwk button{height:30px;padding:0 12px;border-radius:999px;font:600 12px/1 Outfit,system-ui,sans-serif;color:#9a9aa8}
+.mkwk button.on{background:rgba(230,242,107,.16);color:#e6f26b}
+.mks{margin:8px 0 0}
+.mkl{display:grid;gap:8px}
+.mkr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;background:#13131a;border:1px solid rgba(255,255,255,.06);color:#f2f2f6;transition:background .25s,opacity .25s}
+.mkc{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #4a4a58;display:grid;place-items:center;color:#0b0b10;transition:background .25s,border-color .25s}
+.mkr.have .mkc{background:#e6f26b;border-color:#e6f26b}
+.mkr.have{opacity:.5}
+.mkr.have .mkt b{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.mkt{flex:1;min-width:0;display:grid;gap:3px}
+.mkt b{font-weight:600;font-size:15px}
+.mkt small{font-size:12px;color:#9a9aa8;line-height:1.3}
+.mkt .mka{color:#7ecbff}
+.mkq{flex:none;font-weight:600;font-size:14px;color:#e6f26b;text-align:right;max-width:34%}
+.mkfoot{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.mknote{text-align:center;margin:4px 0 0;font-size:12px}
+.mkgo{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0;padding:12px 16px 12px 12px;border-radius:24px;background:#13131a;border:1px solid rgba(255,255,255,.07);color:#f2f2f6;text-align:left}
+.mkgi{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e6f26b;color:#0b0b10}
+.mkgt{flex:1;display:grid;gap:3px}.mkgt b{font-size:16px;font-weight:600}.mkgt small{font-size:13px;color:#9a9aa8}
+.mkgo>svg{color:#9a9aa8;flex:none}
+.mkseg button,.mkwk button,.mksum span{white-space:nowrap}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg><span class="nl">Início</span></button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg><span class="nl">Dieta</span></button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg><span class="nl">Treino</span></button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg><span class="nl">Corpo</span></button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg><span class="nl">Jornada</span></button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -1053,7 +1085,7 @@ const ICON={
  tre:'<path d="M3 9.5v5M6.5 6.5v11M17.5 6.5v11M21 9.5v5M6.5 12h11"/>',
  cor:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4.5M15 8v3M19 8v3"/>',
  jor:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
- ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',undo:'<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>'};
+ ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',cart:'<path d="M3 4h2.5l2.2 10.5h10.3L20 7.5H6.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',undo:'<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>'};
 const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const longDay=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}).replace('-feira','');
 
@@ -1069,9 +1101,9 @@ function ring(p,size,sw,c1,c2,inner){
   return`<div class="ringw" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-clamp(p,0,1))}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.2,1)"/></svg><div class="ringi">${inner}</div></div>`}
 
 /* ---------- cabeçalho e peças de visual ---------- */
-function hdr(eyebrow,title,tab,sub){
+function hdr(eyebrow,title,tab,sub,extra){
   const xp=xpTotal(),lv=Math.floor(xp/250)+1,p=(xp%250)/250;
-  return`<header class="hdr"><div class="hbadge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABIC[tab]}</svg></div><div class="htx"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${sub?`<p class="hsl">${esc(sub)}</p>`:''}</div><button class="lvchip" data-act="tab" data-v="jor" aria-label="Nível ${lv}, abrir Jornada">${ring(p,46,4,'#e6f26b','#ff7bc0','<span class="dot lvn">'+lv+'</span>')}<span class="lvt"><b>Nível ${lv}</b><small class="num">${Math.round(xp%250)}/250 XP</small></span></button></header>`}
+  return`<header class="hdr"><div class="hbadge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABIC[tab]}</svg></div><div class="htx"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${sub?`<p class="hsl">${esc(sub)}</p>`:''}</div>${extra||''}<button class="lvchip" data-act="tab" data-v="jor" aria-label="Nível ${lv}, abrir Jornada">${ring(p,46,4,'#e6f26b','#ff7bc0','<span class="dot lvn">'+lv+'</span>')}<span class="lvt"><b>Nível ${lv}</b><small class="num">${Math.round(xp%250)}/250 XP</small></span></button></header>`}
 function dotLine(p,n=30,mark=true){p=clamp(p,0,1);const m=Math.round(p*(n-1));let h='';for(let i=0;i<n;i++){h+=mark&&i===m?'<i class="mk"></i>':`<i class="${i<m?'f':''}"></i>`}return`<div class="dl2" aria-hidden="true">${h}</div>`}
 const fdate=(k,y)=>parse(k).toLocaleDateString('pt-BR',{day:'numeric',month:'short',...(y?{year:'numeric'}:{})}).replace('.','');
 
@@ -1150,6 +1182,7 @@ function rDie(){
   const gl=Math.floor((d.w||0)/250);
   return hdr(longDay(parse(k)),'Dieta','die')+`
   <div class="weekstrip">${week}</div>
+  <button class="mkgo" data-mk="open" aria-label="Abrir lista de mercado"><span class="mkgi">${ic('cart',20)}</span><span class="mkgt"><b>Lista de mercado</b><small>Dieta da semana, por setor</small></span>${ic('right',18)}</button>
   <div class="card c-sage hero-d">
    <div class="hd-l">${dotRing(dc.eaten/TARGET,144,`<div class="dot big2 num cnt" data-k="d-left" data-n="${Math.abs(dc.left)}">${kc(dc.left)}</div><small>${dc.left>=0?'kcal restam':'kcal acima'}</small>`)}</div>
    <div class="hd-r"><div class="stat"><span class="eyebrow">Comido</span><b class="dot num cnt" data-k="d-eat" data-n="${dc.eaten}">${fmt(dc.eaten)}</b><small>de ${fmt(TARGET)} kcal</small></div>
@@ -1754,6 +1787,89 @@ function swFinish(j){
   document.addEventListener('click',e=>{if(Date.now()-SWS.lastEnd<450&&sel(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true);
 })();
 
+/* ---------- Mercado: lista de compras da dieta (estimativa para 1 ou 2 semanas) ---------- */
+const MK=[
+ {g:'m',s:'Hortifruti',items:[
+  {id:'banana',n:'Banana',q:7,u:['unidade','unidades'],h:'1 por dia, no lanche da tarde',alt:'ou maçã, mamão ou pera'},
+  {id:'frutacafe',n:'Fruta do café da manhã',q:7,u:['unidade','unidades'],h:'1 por dia: maçã, laranja ou mamão',alt:'ou banana'},
+  {id:'alface',n:'Alface',q:2,u:['pé','pés'],h:'salada do almoço e do jantar'},
+  {id:'tomate',n:'Tomate',q:600,u:'g'},
+  {id:'cenoura',n:'Cenoura',q:500,u:'g'},
+  {id:'brocolis',n:'Brócolis',q:2,u:['maço','maços'],alt:'ou couve-flor, vagem'},
+  {id:'abobrinha',n:'Abobrinha',q:600,u:'g',alt:'ou chuchu, berinjela'},
+  {id:'cebola',n:'Cebola',q:500,u:'g'},
+  {id:'alho',n:'Alho',q:1,u:['cabeça','cabeças'],wk:2},
+  {id:'limao',n:'Limão',q:4,u:['unidade','unidades']}]},
+ {g:'m',s:'Carnes e ovos',items:[
+  {id:'proteina',n:'Frango ou carne magra',q:2200,u:'g',h:'14 porções de 120 g cozidas; congele por porção',alt:'Peito de frango, coxa sem pele, patinho moído, filé de tilápia ou 1 lata de atum por porção'},
+  {id:'ovos',n:'Ovos',q:14,u:['ovo','ovos'],h:'2 por dia, no café da manhã (leve uma cartela de 18)',alt:'ou 2 fatias de peito de peru por ovo'}]},
+ {g:'m',s:'Laticínios e frios',items:[
+  {id:'iogurte',n:'Iogurte natural desnatado (170 g)',q:7,u:['pote','potes'],h:'1 por dia, no lanche da manhã',alt:'ou leite desnatado (200 ml) ou iogurte grego'},
+  {id:'requeijao',n:'Requeijão light',q:2,u:['pote (250 g)','potes (250 g)'],h:'2 c. de sopa por dia',alt:'ou queijo minas ou cream cheese light'}]},
+ {g:'m',s:'Padaria e grãos',items:[
+  {id:'pao',n:'Pão integral',q:2,u:['pacote (500 g)','pacotes (500 g)'],h:'5 fatias por dia: café e lanche da tarde',alt:'ou pão francês, tapioca, cuscuz'},
+  {id:'arroz',n:'Arroz',q:1200,u:'g',h:'cerca de 470 g cozido por dia',alt:'ou macarrão, mandioca e batata-doce (10 a 25% a mais)'}]},
+ {g:'m',s:'Mercearia',items:[
+  {id:'azeite',n:'Azeite de oliva (250 ml)',q:1,u:['unidade','unidades'],wk:5,h:'1 c. de chá por refeição principal'},
+  {id:'cafe',n:'Café em pó',q:250,u:'g',wk:2},
+  {id:'choc',n:'Chocolate meio amargo',q:2,u:['barra (100 g)','barras (100 g)'],h:'30 g por dia'},
+  {id:'gelatina',n:'Gelatina diet e leite condensado',q:1,u:['kit','kits'],wk:2,h:'para a vontade de doce: 1 forminha e 1 c. de sopa rasa'}]},
+ {g:'s',s:'Suplementos',items:[
+  {id:'whey',n:'Whey isolado',q:1,u:['pote (900 g)','potes (900 g)'],wk:4,h:'30 g por dia, no pós-treino'},
+  {id:'creatina',n:'Creatina',q:1,u:['pote (300 g)','potes (300 g)'],wk:8,h:'5 g por dia'}]},
+ {g:'s',s:'Produtos naturais',items:[
+  {id:'castanhas',n:'Castanhas',q:150,u:'g',h:'20 g por dia',alt:'ou amendoim ou nozes'},
+  {id:'granola',n:'Granola',q:300,u:'g',h:'40 g por dia',alt:'ou aveia em flocos'},
+  {id:'pasta',n:'Pasta de amendoim',q:1,u:['pote (500 g)','potes (500 g)'],wk:4,h:'1 c. de sopa por dia',alt:'ou requeijão cremoso ou cream cheese'}]}
+];
+const MKI=MK.flatMap(s=>s.items.map(i=>({...i,g:s.g})));
+const mkState=()=>{S.cfg=S.cfg||{};S.cfg.mk=S.cfg.mk||{};return S.cfg};
+const mkWeeks=()=>mkState().mkw||1;
+function mkQty(it,w){
+  if(it.u==='g'){const v=it.wk?it.q*Math.ceil(w/it.wk):it.q*w;return v>=1000?fmt(v/1000,v%1000?1:0)+' kg':fmt(v)+' g'}
+  const v=it.wk?it.q*Math.ceil(w/it.wk):it.q*w;return fmt(v)+' '+(v===1?it.u[0]:it.u[1])}
+const mkHave=id=>!!mkState().mk[id];
+function mkSave(){const c=mkState();persist('cfg','cfg',{...c,kind:'cfg'})}
+function mkRow(it,w){const hv=mkHave(it.id);
+  return`<button class="mkr ${hv?'have':''}" data-mk="tog" data-id="${it.id}" role="checkbox" aria-checked="${hv}" aria-label="${esc(it.n)}, ${esc(mkQty(it,w))}, ${hv?'tenho em casa':'comprar'}">
+   <span class="mkc">${hv?ic('ok',14):''}</span>
+   <span class="mkt"><b>${esc(it.n)}</b>${it.h?`<small>${esc(it.h)}</small>`:''}${it.alt?`<small class="mka">${esc(it.alt)}</small>`:''}</span>
+   <span class="mkq num">${esc(mkQty(it,w))}</span></button>`}
+function mkCounts(g){const l=MKI.filter(i=>i.g===g);return{t:l.length,h:l.filter(i=>mkHave(i.id)).length}}
+function mkBody(){
+  const w=mkWeeks(),g=UI.mkg||'m',c=mkCounts(g),other=mkCounts(g==='m'?'s':'m');
+  const secs=MK.filter(s=>s.g===g).map(s=>`<h3 class="sec mks">${esc(s.s)}</h3><div class="mkl">${s.items.map(i=>mkRow(i,w)).join('')}</div>`).join('');
+  return`<div class="mkh"><div class="mkseg" role="tablist"><button role="tab" aria-selected="${g==='m'}" class="${g==='m'?'on':''}" data-mk="grp" data-v="m">Mercado <small class="num" id="mkn-m">${mkCounts('m').t-mkCounts('m').h}</small></button><button role="tab" aria-selected="${g==='s'}" class="${g==='s'?'on':''}" data-mk="grp" data-v="s">Suplementos <small class="num" id="mkn-s">${mkCounts('s').t-mkCounts('s').h}</small></button></div>
+   <div class="mksum"><span class="num" id="mksum">${c.t-c.h} a comprar · ${c.h} em casa</span><span class="mkwk"><button class="${w===1?'on':''}" data-mk="wk" data-v="1">1 semana</button><button class="${w===2?'on':''}" data-mk="wk" data-v="2">2 semanas</button></span></div>
+   <div id="mkbar">${dotLine(c.t?c.h/c.t:0,32,false)}</div></div>${secs}
+   <div class="mkfoot"><button class="btn sm" data-mk="copy">Copiar o que falta</button><button class="btn sm" data-mk="clear">Limpar marcações</button></div>
+   <p class="sub mknote">Quantidades estimadas a partir do seu cardápio de 2.700 kcal. Toque no item que você já tem em casa.</p>`}
+function mkRender(first){
+  const ov=wkMount('mkov','wkov');
+  const old=ov.querySelector('.wkb'),y=old?old.scrollTop:0;
+  ov.classList.add('on');
+  ov.innerHTML=`<div class="wkh2"><button class="rb" data-mk="close" aria-label="Fechar lista de mercado">${wi('down',18)}</button><div class="wkt"><b>Mercado</b><small>Lista da dieta para ${mkWeeks()} semana${mkWeeks()>1?'s':''}</small></div><span style="width:44px"></span></div><div class="wkb mkb">${mkBody()}</div>`;
+  const b=ov.querySelector('.wkb');if(!first)b.scrollTop=y}
+function mkIn(b){if(!b.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;[...b.querySelectorAll('.mks,.mkr')].slice(0,14).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
+function mkClose(){const ov=$('#mkov');if(!ov)return;ov.classList.add('out');setTimeout(()=>{ov.classList.remove('on','out');ov.innerHTML=''},280)}
+function mkRefresh(){const g=UI.mkg||'m',c=mkCounts(g);const s=$('#mksum');if(s)s.textContent=`${c.t-c.h} a comprar · ${c.h} em casa`;
+  const bar=$('#mkbar');if(bar)bar.innerHTML=dotLine(c.t?c.h/c.t:0,32,false);
+  ['m','s'].forEach(k=>{const e=$('#mkn-'+k),cc=mkCounts(k);if(e)e.textContent=cc.t-cc.h})}
+function mkText(){const w=mkWeeks();const out=['Lista de mercado ('+w+' semana'+(w>1?'s':'')+')'];
+  MK.forEach(s=>{const l=s.items.filter(i=>!mkHave(i.id));if(l.length){out.push('',s.s.toUpperCase());l.forEach(i=>out.push('- '+i.n+': '+mkQty(i,w)))}});return out.join('\n')}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-mk]');if(!el)return;const a=el.dataset.mk,v=el.dataset.v;
+  switch(a){
+   case'open':UI.mkg=UI.mkg||'m';mkRender(true);mkIn($('#mkov .wkb'));break;
+   case'close':mkClose();break;
+   case'grp':UI.mkg=v;{const b=$('#mkov .wkb');b.innerHTML=mkBody();b.scrollTop=0;mkIn(b)}break;
+   case'wk':{mkState().mkw=Number(v);mkSave();const b=$('#mkov .wkb'),y=b.scrollTop;b.innerHTML=mkBody();b.scrollTop=y;$('#mkov .wkt small').textContent='Lista da dieta para '+mkWeeks()+' semana'+(mkWeeks()>1?'s':'');$$('.mkq',b).forEach(q=>q.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'}))}break;
+   case'tog':{const c=mkState(),id=el.dataset.id;const m={...c.mk};if(m[id])delete m[id];else m[id]=1;c.mk=m;mkSave();
+     const hv=!!m[id];el.classList.toggle('have',hv);el.setAttribute('aria-checked',hv);el.querySelector('.mkc').innerHTML=hv?ic('ok',14):'';mkRefresh()}break;
+   case'clear':{mkState().mk={};mkSave();const b=$('#mkov .wkb');const y=b.scrollTop;b.innerHTML=mkBody();b.scrollTop=y;toast('Marcações limpas')}break;
+   case'copy':{const t=mkText();(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>toast('Lista copiada')).catch(()=>toast('Não consegui copiar')):Promise.reject()).catch(()=>toast('Não consegui copiar'))}break;
+  }});
+
 /* ---------- frase discreta sob o nome (uma por abertura do app) ---------- */
 const actDay=d=>!!(d&&(d.t||Object.values(d.m||{}).filter(v=>v===1||v===3).length>=3));
 let HEADLINE=null;
@@ -1888,6 +2004,12 @@ function render0(){
 const CU={};
 function countUp(root){$$('.cnt',root).forEach(el=>{const k=el.dataset.k,n=Number(el.dataset.n),from=CU[k];CU[k]=n;if(from==null||from===n||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3),v=Math.round(from+(n-from)*e);el.textContent=fmt(v);if(p<1)requestAnimationFrame(f)})(t0)})}
 const render=()=>render0();
+function dayAnim(){
+  const sc=$('#s-die');if(!sc||matchMedia('(prefers-reduced-motion:reduce)').matches||!sc.animate)return;
+  const dir=UI.dir||1,kids=[...sc.children].filter(c=>!c.matches('.hdr,.weekstrip'));
+  kids.forEach((c,i)=>{c.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,6)*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})});
+  const on=$('.weekstrip .wd.on',sc);if(on)on.animate([{transform:'scale(.84)'},{transform:'scale(1.06)',offset:.55},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.2,.4,1)'});
+}
 function setTab(t){UI.tab=t;try{localStorage.setItem('j30-tab',t)}catch(e){};render();const sc=$('#s-'+t);if(sc){sc.scrollTop=0;sc.classList.remove('enter');void sc.offsetWidth;sc.classList.add('enter');sc.addEventListener('animationend',()=>sc.classList.remove('enter'),{once:true})}}
 
 function markMeal(id,v){const d=dayOf(UI.tab==='die'?UI.die:today());const k=UI.tab==='die'?UI.die:today();if(v===0)delete d.m[id];else d.m[id]=v;saveDay(k)}
@@ -1900,7 +2022,7 @@ document.addEventListener('click',e=>{
   switch(a){
    case'tab':setTab(v);return;
    case'diaopen':{UI.dia=!UI.dia;const c=el.closest('.dia');c.classList.toggle('open',UI.dia);el.setAttribute('aria-expanded',UI.dia);return}
-   case'selday':UI.die=v;break;
+   case'selday':if(v===UI.die)return;UI.dir=v>UI.die?1:-1;UI.die=v;break;
    case'open':{UI.open=UI.open===id?null:id;$$('.meal2').forEach(m=>m.classList.toggle('open',m.querySelector('[data-id="'+UI.open+'"]')!==null));$$('.mt1').forEach(b=>b.setAttribute('aria-expanded',b.dataset.id===UI.open));return}
    case'mark':markMeal(id,Number(v));break;
    case'next':{const dc=dietCalc(k);if(dc.next){dayOf(k).m[dc.next.id]=1;saveDay(k);toast('Marcado: '+dc.next.n)}break}
@@ -1921,6 +2043,7 @@ document.addEventListener('click',e=>{
    default:return;
   }
   render();
+  if(a==='selday')dayAnim();
 });
 document.addEventListener('change',async e=>{
   const inp=e.target.closest('input[data-ph]');if(!inp||!inp.files[0])return;
