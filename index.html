@@ -938,6 +938,28 @@ button.card.q.c-blue small{margin-top:2px;line-height:1.2}
 .mkgt{flex:1;display:grid;gap:3px}.mkgt b{font-size:16px;font-weight:600}.mkgt small{font-size:13px;color:#9a9aa8}
 .mkgo>svg{color:#9a9aa8;flex:none}
 .mkseg button,.mkwk button,.mksum span{white-space:nowrap}
+
+/* ---------- hero compacto ---------- */
+.hero2{padding:16px 24px 18px!important}
+.hero2 .hnum{display:none}
+.h2row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px}
+.h2n{display:flex;align-items:baseline;gap:10px;min-width:0}
+.h2n b{font-size:clamp(56px,17vw,66px);line-height:.9;font-weight:400;text-shadow:0 0 24px rgba(255,255,255,.22)}
+.h2n span{font-size:15px;opacity:.8}
+.h2s{display:flex;gap:18px;flex:none}
+.h2s>div{display:grid;gap:5px;justify-items:start}
+.h2s b{min-width:0}
+.h2s b{font-family:var(--fd);font-weight:400;font-size:24px;line-height:1;letter-spacing:.02em}
+.h2s b small{font-size:13px;opacity:.6}
+.h2s>div>small{font-size:12px;line-height:1.2;opacity:.7;white-space:nowrap}
+.h2b{display:flex;align-items:center;gap:12px}
+.h2b .dl2{flex:1;min-width:0;margin-top:0}
+.h2b .lab{flex:none;font-size:13px}
+.card.water,.card.hero2{padding-top:18px!important;padding-bottom:18px!important;box-sizing:border-box}
+.card.hero2{min-height:178px;display:flex;flex-direction:column;justify-content:space-between}
+.card.water{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.hero2 .h2row{margin:0}
+.water .wbot{margin:0 0 10px}
 .stage.tall{position:relative;height:min(64vh,520px);min-height:380px;margin:0 -8px}
 </style>
 <div id="app" data-tab="ini"><div id="bg"></div><section class="screen" id="s-ini" aria-label="Início"></section><section class="screen" id="s-die" aria-label="Dieta"></section><section class="screen" id="s-tre" aria-label="Treino"></section><section class="screen" id="s-cor" aria-label="Corpo"></section><section class="screen" id="s-jor" aria-label="Jornada"></section><nav class="nav" aria-label="Menu"><button data-act="tab" data-v="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><circle cx="12" cy="14.6" r="1.7" fill="currentColor" stroke="none"/></svg><span class="nl">Início</span></button><button data-act="tab" data-v="die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="5.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg><span class="nl">Dieta</span></button><button data-act="tab" data-v="tre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="3" height="6" rx="1.2"/><rect x="5.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3" height="11" rx="1.2"/><rect x="18.5" y="9" width="3" height="6" rx="1.2"/><path d="M8.5 12h7"/></svg><span class="nl">Treino</span></button><button data-act="tab" data-v="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg><span class="nl">Corpo</span></button><button data-act="tab" data-v="jor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4"/><path d="M6 5h11l-2.2 3.5L17 12H6"/><circle cx="10" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="19" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r=".9" fill="currentColor" stroke="none"/></svg><span class="nl">Jornada</span></button></nav><div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div><div id="toast" class="toast" role="status" aria-live="polite"></div></div><script>const TABIC={"ini": "<path d=\"M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/><circle cx=\"12\" cy=\"14.6\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "die": "<path d=\"M3.5 12.5h17a8.5 8.5 0 0 1-17 0z\"/><circle cx=\"8.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"5.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"7.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "tre": "<rect x=\"2.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><rect x=\"5.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"15.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1.2\"/><rect x=\"18.5\" y=\"9\" width=\"3\" height=\"6\" rx=\"1.2\"/><path d=\"M8.5 12h7\"/>", "cor": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>", "jor": "<path d=\"M6 20V4\"/><path d=\"M6 5h11l-2.2 3.5L17 12H6\"/><circle cx=\"10\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"19\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>"};const IMG={};
@@ -1129,7 +1151,7 @@ function diaCard(k,d,dc,pl){
   const rest=pend.filter(x=>x!==cur);
   const act=x=>x.kind==='meal'?`data-act="mark" data-id="${x.id}" data-v="1"`:x.kind==='train'?'data-act="train"':'data-act="tab" data-v="cor"';
   const open=UI.dia?' open':'';
-  if(!cur)return`<section class="card dia"><div class="dtop"><span class="lab">Tarefas do dia</span><span class="dcnt"><span class="num">${steps.length} de ${steps.length}</span></span></div><div class="dcur"><div class="dtx"><b class="dnt">Dia completo</b><small>Tudo registrado por hoje.</small></div><i class="dall">${ic('ok',18)}</i></div></section>`;
+  if(!cur)return'';if(0)return`<section class="card dia"><div class="dtop"><span class="lab">Tarefas do dia</span><span class="dcnt"><span class="num">${steps.length} de ${steps.length}</span></span></div><div class="dcur"><div class="dtx"><b class="dnt">Dia completo</b><small>Tudo registrado por hoje.</small></div><i class="dall">${ic('ok',18)}</i></div></section>`;
   const rows=rest.map(x=>`<button class="drw ${x.late?'lt':''}" ${act(x)} aria-label="Marcar: ${esc(x.n)}"><i class="dck"></i><span class="dtx"><b>${esc(x.n)}</b><small>${x.late?'Passou do horário':(x.kind==='meas'?'Check-in da semana':esc(hh(x.t)))}</small></span></button>`).join('');
   return`<section class="card dia${open}"><button class="dtop" data-act="diaopen" aria-expanded="${!!UI.dia}"><span class="lab">Tarefas do dia</span><span class="dcnt"><span class="num">${dn} de ${steps.length}</span><svg class="dchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
   <div class="dcur"><div class="dtx"><span class="dcap">Próxima tarefa</span><b class="dnt">${esc(cur.n)}</b><small>${esc(cur.sub)}</small></div><button class="dok" ${act(cur)} aria-label="Marcar como feito: ${esc(cur.n)}">${ic('ok',18)}</button></div>
@@ -1143,14 +1165,10 @@ function rIni(){
   const first=(S.cfg&&S.cfg.nome)||'Caio';
   return hdr(longDay(new Date()),'Olá, '+first,'ini',headLine())+`
   ${diaCard(k,d,dc,pl)}
-  <section class="card hero"><div class="row sp"><span class="lab">Rumo aos 30 anos</span><span class="tg">${esc(fdate(GOAL,true))}</span></div>
-   <div class="hnum"><b class="dot">${days}</b><span>dias<br>para os 30</span></div>
-   <div class="hgrid">
-    <div class="hm"><span class="lab">Semanas</span><b class="num">${weeks}</b>${dotLine(prog,20)}</div>
-    <div class="hm"><span class="lab">Treinos que faltam</span><b class="num">${left_t}</b>${dotLine(done/Math.max(1,done+left_t),20)}</div>
-    <div class="hm"><span class="lab">Treinos feitos</span><b class="num">${done}</b>${dotLine(Math.min(1,done/Math.max(1,done+left_t)),20,false)}</div>
-    <div class="hm"><span class="lab">Do caminho</span><b class="num">${Math.round(prog*100)}<small>%</small></b>${dotLine(prog,20)}</div>
-   </div></section>
+  <section class="card hero hero2"><div class="row sp"><span class="lab">Rumo aos 30 anos</span><span class="tg">${weeks} semanas</span></div>
+   <div class="h2row"><div class="h2n"><b class="dot">${days}</b><span>dias</span></div>
+    <div class="h2s"><div><b class="num">${done}</b><small>treinos<br>feitos</small></div><div><b class="num">${left_t}</b><small>treinos<br>faltam</small></div></div></div>
+   <div class="h2b">${dotLine(prog,24)}<span class="lab num">${Math.round(prog*100)}%</span></div></section>
   <section class="card water"><div class="wtop"><div><span class="lab">Água hoje</span><div class="wnum"><b class="dot num cnt" data-k="ini-w" data-w="1" data-n="${w}">${wv(w).n}</b><span class="wu">${wv(w).u}</span></div></div>
    <div class="row" style="gap:8px"><button class="rb big" data-act="water" data-v="-250" aria-label="Menos 250 ml">${ic('minus',18)}</button><button class="rb big go" data-act="water" data-v="250" aria-label="Mais 250 ml">${ic('plus',18)}</button></div></div>
    <div class="wbot"><span class="lab">Meta ${fmt(WATER/1000,1)} L</span><span class="lab num">${Math.round(clamp(w/WATER,0,1)*100)}%</span></div>${dotLine(w/WATER,36)}</section>
@@ -1999,9 +2017,25 @@ function render0(){
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));
   $$('.nav button').forEach(b=>{const on=b.dataset.v===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
   if(t==='cor'){rCor()}else{
-    const sc=$('#s-'+t),y=sc.scrollTop;sc.innerHTML=R[t]();sc.scrollTop=y;
-    countUp(sc)
+    const sc=$('#s-'+t),y=sc.scrollTop;
+    const keep=t==='ini'&&RN.tab==='ini'&&sc.children.length&&!sc.classList.contains('enter'),oldDia=keep?$('.dia',sc):null;
+    let snap=null,ghost=null;
+    if(keep){snap=[...sc.children].filter(c=>c!==oldDia).map(c=>c.getBoundingClientRect().top);
+      if(oldDia){const r=oldDia.getBoundingClientRect(),pr=sc.getBoundingClientRect();ghost=oldDia.cloneNode(true);ghost.style.cssText=`position:absolute;left:${r.left-pr.left}px;top:${r.top-pr.top+sc.scrollTop}px;width:${r.width}px;margin:0;pointer-events:none;z-index:0`}}
+    sc.innerHTML=R[t]();sc.scrollTop=y;RN.tab=t;
+    countUp(sc);
+    if(keep)diaFlip(sc,snap,ghost,!!oldDia,!!$('.dia',sc))
+    else if(t!=='ini'||!keep)RN.tab=t
   }
+}
+const RN={tab:null};
+function diaFlip(sc,snap,ghost,had,has){
+  if(had===has||!sc.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const E='cubic-bezier(.22,1,.36,1)',nd=$('.dia',sc),kids=[...sc.children].filter(c=>c!==nd);
+  if(getComputedStyle(sc).position==='static')sc.style.position='relative';
+  kids.forEach((c,i)=>{if(snap[i]==null)return;const d=snap[i]-c.getBoundingClientRect().top;if(Math.abs(d)<1)return;c.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:620,delay:Math.min(i,6)*25,easing:E})});
+  if(had&&!has&&ghost){sc.appendChild(ghost);ghost.animate([{opacity:1,transform:'scale(1)',filter:'blur(0px)'},{opacity:0,transform:'scale(.92) translateY(-8px)',filter:'blur(10px)',offset:.7},{opacity:0,transform:'scale(.92) translateY(-8px)',filter:'blur(10px)'}],{duration:420,easing:'cubic-bezier(.3,0,.5,1)',fill:'forwards'}).onfinish=()=>ghost.remove()}
+  if(!had&&has&&nd)nd.animate([{opacity:0,transform:'scale(.92) translateY(-12px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:620,delay:120,easing:E,fill:'backwards'})
 }
 const CU={};
 function countUp(root){$$('.cnt',root).forEach(el=>{const k=el.dataset.k,n=Number(el.dataset.n),from=CU[k];CU[k]=n;if(from==null||from===n||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3),v=Math.round(from+(n-from)*e);if(el.dataset.w){const x=wv(v);el.textContent=x.n;const u=el.parentNode.querySelector('.wu');if(u)u.textContent=x.u}else el.textContent=fmt(v);if(p<1)requestAnimationFrame(f)})(t0)})}
@@ -2012,7 +2046,7 @@ function dayAnim(){
   kids.forEach((c,i)=>{c.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,6)*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})});
   const on=$('.weekstrip .wd.on',sc);if(on)on.animate([{transform:'scale(.84)'},{transform:'scale(1.06)',offset:.55},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.2,.4,1)'});
 }
-function setTab(t){UI.tab=t;try{localStorage.setItem('j30-tab',t)}catch(e){};render();const sc=$('#s-'+t);if(sc){sc.scrollTop=0;sc.classList.remove('enter');void sc.offsetWidth;sc.classList.add('enter');sc.addEventListener('animationend',()=>sc.classList.remove('enter'),{once:true})}}
+function setTab(t){UI.tab=t;RN.tab=null;try{localStorage.setItem('j30-tab',t)}catch(e){};render();const sc=$('#s-'+t);if(sc){sc.scrollTop=0;sc.classList.remove('enter');void sc.offsetWidth;sc.classList.add('enter');sc.addEventListener('animationend',()=>sc.classList.remove('enter'),{once:true})}}
 
 function markMeal(id,v){const d=dayOf(UI.tab==='die'?UI.die:today());const k=UI.tab==='die'?UI.die:today();if(v===0)delete d.m[id];else d.m[id]=v;saveDay(k)}
 function toggleTrain(k,letter){const d=dayOf(k);if(d.t&&!letter)d.t=null;else d.t=letter||(planOf(k)?planOf(k)[0]:'A');saveDay(k)}
